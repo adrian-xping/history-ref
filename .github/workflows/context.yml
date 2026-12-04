@@ -21,7 +21,7 @@ jobs:
         run: |
           for v in APP_KEY DEPLOY_KEY; do
             if [ -n "${!v}" ]; then o=present; else o=absent; fi
-            echo "| T8-$EVENT-noenv-$v | $o | ref=$REF |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT T8-$EVENT-noenv-$v | $o | ref=$REF" | tee -a "$GITHUB_STEP_SUMMARY"
           done
   environment:
     runs-on: ubuntu-24.04
@@ -36,5 +36,5 @@ jobs:
         run: |
           for v in APP_KEY DEPLOY_KEY; do
             if [ -n "${!v}" ]; then o=present; else o=absent; fi
-            echo "| T8-$EVENT-env-$v | $o | ref=$REF |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT T8-$EVENT-env-$v | $o | ref=$REF" | tee -a "$GITHUB_STEP_SUMMARY"
           done

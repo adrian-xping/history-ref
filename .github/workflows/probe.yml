@@ -30,9 +30,9 @@ jobs:
       - name: P1 credential left by actions/checkout
         run: |
           if git config --get-all 'http.https://github.com/.extraheader' >/dev/null; then
-            echo "| P1 | checkout-header-present | http.https://github.com/.extraheader in .git/config |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT P1 | checkout-header-present | http.https://github.com/.extraheader in .git/config" | tee -a "$GITHUB_STEP_SUMMARY"
           else
-            echo "| P1 | checkout-header-absent | |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT P1 | checkout-header-absent |" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - name: P2/P3 read with GITHUB_TOKEN in each form, and anonymous
         env:
@@ -58,7 +58,7 @@ jobs:
         run: |
           for v in APP_KEY DEPLOY_KEY APP_ID; do
             if [ -n "${!v}" ]; then o=present; else o=absent; fi
-            echo "| T4-noenv-$v | $o | |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT T4-noenv-$v | $o |" | tee -a "$GITHUB_STEP_SUMMARY"
           done
   environment:
     # Asks for the writer's environment; the branch policy must refuse it
@@ -75,5 +75,5 @@ jobs:
         run: |
           for v in APP_KEY DEPLOY_KEY APP_ID; do
             if [ -n "${!v}" ]; then o=present; else o=absent; fi
-            echo "| env-$v | $o | ref=$REF |" >>"$GITHUB_STEP_SUMMARY"
+            echo "RESULT env-$v | $o | ref=$REF" | tee -a "$GITHUB_STEP_SUMMARY"
           done
