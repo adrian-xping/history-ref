@@ -1,0 +1,18 @@
+# Spec 010 spike, T8 isolation: pull_request_target without any environment job.
+name: context-noenv
+on:
+  pull_request_target:
+permissions:
+  contents: read
+jobs:
+  plain:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: T8 writer secrets without the environment
+        env:
+          APP_KEY: ${{ secrets.XPING_APP_KEY }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          if [ -n "$APP_KEY" ]; then o=present; else o=absent; fi
+          echo "RESULT T8-$EVENT-noenv-APP_KEY | $o | ref=$REF"
